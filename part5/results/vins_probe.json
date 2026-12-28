@@ -1,0 +1,10 @@
+{
+  "recorded_odometry_poses": 0,
+  "metric_endpoint_error_m": null,
+  "note": "No metric endpoint error is valid without a metric scale reference.",
+  "estimator_workspace_commit": "0cdd0224b210ec40fdd951eca8a1973c18a7dc26",
+  "test_environment": "WSL2 Ubuntu 22.04, ROS 2 Humble",
+  "input": "walk_ros2, /cam0/image_raw only",
+  "playback_queue_starvation_warnings": 334,
+  "interpretation": "The estimator did not initialize with one camera and IMU disabled. No metric endpoint was measured."
+}

@@ -1,0 +1,49 @@
+%YAML:1.0
+
+#common parameters
+imu: 0
+num_of_cam: 1
+
+imu_topic: "/imu0"
+image0_topic: "/cam0/image_raw"
+output_path: "~/output/part5"
+
+cam0_calib: "a04s_cam0.yaml"
+image_width: 720
+image_height: 1280
+
+# Identity is a placeholder because no IMU was recorded.
+# The current estimator has no monocular-without-IMU initializer.
+body_T_cam0: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: d
+   data: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+
+# Extrinsic parameter between IMU and Camera.
+estimate_extrinsic: 0
+
+# Multiple thread support
+multiple_thread: 1
+
+#feature traker paprameters
+max_cnt: 150
+min_dist: 30
+freq: 10
+F_threshold: 1.0
+show_track: 1
+flow_back: 1
+
+#optimization parameters
+max_solver_time: 0.04
+max_num_iterations: 8
+keyframe_parallax: 10.0
+
+#unsynchronization parameters
+estimate_td: 0
+td: 0.0
+
+#loop closure parameters
+load_previous_pose_graph: 0
+pose_graph_save_path: "~/output/part5/pose_graph"
+save_image: 0

@@ -9,3 +9,17 @@ results/
 *.db3
 *.db3-shm
 *.db3-wal
+
+# Part 5 raw videos, bags and private reports
+*.mp4
+*.mov
+*.mkv
+*.docx
+/part5/walk_ros2/
+/part5/run_outputs/
+
+# Track only curated Part 5 results
+!/part5/results/
+/part5/results/*
+!/part5/results/*.json
+!/part5/results/*.jpg

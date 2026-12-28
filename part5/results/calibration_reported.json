@@ -1,0 +1,25 @@
+{
+  "provenance": "Values printed in the supplied calibration session; not a new measurement.",
+  "image_width": 720,
+  "image_height": 1280,
+  "fps": 30.0,
+  "inner_corners": [
+    6,
+    5
+  ],
+  "accepted_frames": 20,
+  "mean_view_l2_per_corner_px": 0.0544,
+  "projection_parameters": {
+    "fx": 1010.328355,
+    "fy": 1014.623037,
+    "cx": 363.398169,
+    "cy": 638.446532
+  },
+  "distortion_parameters": {
+    "k1": 0.181418,
+    "k2": -0.592495,
+    "p1": 0.004555,
+    "p2": -0.000873
+  },
+  "note": "The session did not print k3 or the OpenCV RMS. The error is mean of per-view L2/N."
+}
