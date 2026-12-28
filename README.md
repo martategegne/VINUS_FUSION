@@ -250,3 +250,13 @@ the resulting trajectory to verify an end-to-end experiment.
   `--save_plot` without an interactive plot flag.
 - **Permission or output error** — create `~/output` and check ownership.
   Keep datasets and generated results outside the source tree.
+  
+  ##   links to demo video
+
+  .  https://youtu.be/tFrVSTY6olU
+
+  .https://youtu.be/ZGcIyASd4pM
+
+  .https://youtube.com/shorts/4nAqIV6z7Ak
+
+  .https://youtube.com/shorts/wOzh79VKsmI
