@@ -14,8 +14,10 @@
 #include <vins/utility/utility.h>
 
 #include <Eigen/Dense>
+#include <cstdlib>
 #include <fstream>
 #include <map>
+#include <stdexcept>
 #include <opencv2/core/eigen.hpp>
 #include <opencv2/opencv.hpp>
 #include <vector>
@@ -115,9 +117,16 @@ struct VINSOptions {
     this->min_parllaax_num = this->min_parllaax_num / FOCAL_LENGTH;
 
     fsSettings["output_path"] >> this->OUTPUT_FOLDER;
+    if (this->OUTPUT_FOLDER == "~" || this->OUTPUT_FOLDER.compare(0, 2, "~/") == 0) {
+      const char* home = std::getenv("HOME");
+      if (!home || !*home) throw std::runtime_error("HOME is required to expand output_path");
+      this->OUTPUT_FOLDER.replace(0, 1, home);
+    }
+    if (this->OUTPUT_FOLDER.empty()) throw std::runtime_error("output_path must not be empty");
     this->VINS_RESULT_PATH = this->OUTPUT_FOLDER + "/vio.csv";
     VINS_INFO << "result path " << this->VINS_RESULT_PATH;
-    std::ofstream fout(this->VINS_RESULT_PATH, std::ios::out);
+    std::ofstream fout(this->VINS_RESULT_PATH, std::ios::app);
+    if (!fout) throw std::runtime_error("Cannot write " + this->VINS_RESULT_PATH);
     fout.close();
 
     this->extrinsic_estimation_mode = static_cast<ExtrinsicEstimationMode>(
