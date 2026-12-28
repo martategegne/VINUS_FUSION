@@ -253,10 +253,10 @@ the resulting trajectory to verify an end-to-end experiment.
   
   ##   links to demo video
 
-  .  https://youtu.be/tFrVSTY6olU
+  .  https://youtu.be/tFrVSTY6olU                to vinus fusion both presentation and demo video
 
-  .https://youtu.be/ZGcIyASd4pM
+  .https://youtu.be/ZGcIyASd4pM                to part 5 bonus work presentation and demo
 
-  .https://youtube.com/shorts/4nAqIV6z7Ak
+  .https://youtube.com/shorts/4nAqIV6z7Ak       orignal checkboard video record by using samsung galaxy A04s
 
-  .https://youtube.com/shorts/wOzh79VKsmI
+  .https://youtube.com/shorts/wOzh79VKsmI       orignal walk video record by using samsung galaxy A04s
