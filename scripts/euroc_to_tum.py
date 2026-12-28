@@ -12,8 +12,13 @@ def main():
     args = parser.parse_args()
     with args.source.open(encoding="utf-8") as source:
         # Exclusive creation protects existing results.
-        with args.destination.open("x", encoding="utf-8") as destination:
-            count = euroc_to_tum(source, destination)
+        destination = args.destination.open("x", encoding="utf-8")
+        try:
+            with destination:
+                count = euroc_to_tum(source, destination)
+        except BaseException:
+            args.destination.unlink(missing_ok=True)
+            raise
     print(f"Converted {count} poses to {args.destination}")
 
 
