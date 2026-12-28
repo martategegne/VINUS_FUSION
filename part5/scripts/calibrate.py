@@ -10,7 +10,7 @@ BOARD = (6, 5)
 CRITERIA = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.001)
 
 
-def calibrate(video):
+def calibrate(video, start_frame=0, end_frame=None):
     cap = cv2.VideoCapture(str(video))
     if not cap.isOpened():
         raise ValueError(f"Cannot open {video}")
@@ -18,10 +18,13 @@ def calibrate(video):
     obj[:, :2] = np.mgrid[0:BOARD[0], 0:BOARD[1]].T.reshape(-1, 2)
     objects, images, frames = [], [], []
     shape = None
-    index = 0
+    if start_frame < 0 or (end_frame is not None and end_frame <= start_frame):
+        raise ValueError("Invalid frame interval")
+    cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
+    index = start_frame
     flags = cv2.CALIB_CB_EXHAUSTIVE | cv2.CALIB_CB_ACCURACY
     try:
-        while cap.isOpened() and len(images) < 35:
+        while cap.isOpened() and len(images) < 35 and (end_frame is None or index < end_frame):
             ok, frame = cap.read()
             if not ok:
                 break
@@ -64,8 +67,10 @@ def main():
     parser = argparse.ArgumentParser(description="Calibrate from checkerboard video")
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--start-frame", type=int, default=0)
+    parser.add_argument("--end-frame", type=int, default=None)
     args = parser.parse_args()
-    result = calibrate(args.video)
+    result = calibrate(args.video, args.start_frame, args.end_frame)
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)
         stream.write("\n")

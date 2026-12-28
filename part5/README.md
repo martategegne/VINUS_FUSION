@@ -97,3 +97,15 @@ The original commands were `python3 diagnose_cb.py`, `python3 calibrate.py` and 
 ## Recorded replay check
 
 The replay on WSL2 / ROS 2 Humble used the installed VINS workspace at `0cdd0224b210ec40fdd951eca8a1973c18a7dc26`. The estimator started with IMU and stereo disabled. The probe recorded 0 odometry poses. Playback reported queue starvation warnings, so wall-clock playback was slower than the nominal recording. The result is in `part5/results/vins_probe.json`. The probe checks publication, not trajectory accuracy.
+
+## Calibration rerun
+
+A focused rerun used the documented checkerboard interval, frames 780–949. It detected 20 views and reproduced the original parameters. The mean per-view L2/N was 0.0543502 px and OpenCV RMS was 0.3064894 px. OpenCV 4.11.0 also returned k3 = 0.0654160. The full result is in `part5/results/calibration_rerun.json`. To repeat this focused check:
+
+```bash
+python3 part5/scripts/calibrate.py \
+  --video ~/vins_part5/choraboard.mp4 --start-frame 780 --end-frame 950 \
+  --output /tmp/part5-calibration-focused-new.json
+```
+
+The initial full-video scan was stopped because exhaustive detection was slow. The focused interval is a reproducibility check using the supplied recording.
