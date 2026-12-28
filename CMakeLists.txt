@@ -41,4 +41,15 @@ install(
   TARGETS vins_fusion_ros2_node
   DESTINATION lib/${PROJECT_NAME}
 )
+install(PROGRAMS scripts/record_odom.py scripts/euroc_to_tum.py scripts/humble_metadata.py
+  DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/trajectory_io.py DESTINATION lib/${PROJECT_NAME})
+
+if(BUILD_TESTING)
+  enable_testing()
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME trajectory_io
+    COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/test -v)
+endif()
+
 ament_package()
