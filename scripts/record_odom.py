@@ -8,7 +8,7 @@ from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.utilities import remove_ros_args
 
-from trajectory_io import tum_pose
+from trajectory_io import tum_pose_ns
 
 
 class OdomRecorder(Node):
@@ -26,7 +26,7 @@ class OdomRecorder(Node):
             return
         p, q = msg.pose.pose.position, msg.pose.pose.orientation
         try:
-            line = tum_pose(ns / 1_000_000_000, (p.x, p.y, p.z), (q.x, q.y, q.z, q.w))
+            line = tum_pose_ns(ns, (p.x, p.y, p.z), (q.x, q.y, q.z, q.w))
         except ValueError as error:
             self.get_logger().warning(f"Skipping invalid pose: {error}")
             return
@@ -54,7 +54,7 @@ def main():
         except KeyboardInterrupt:
             pass
         finally:
-            node.get_logger().info(f"Saved {node.count} poses")
+            print(f"Saved {node.count} poses")
             node.destroy_node()
             if rclpy.ok():
                 rclpy.shutdown()

@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from trajectory_io import euroc_to_tum, tum_pose
+from trajectory_io import euroc_to_tum, tum_pose, tum_pose_ns
 
 
 class TrajectoryTests(unittest.TestCase):
@@ -14,11 +14,20 @@ class TrajectoryTests(unittest.TestCase):
                           "3.000000000", "0.000000000", "0.000000000",
                           "0.000000000", "1.000000000"])
 
+    def test_ros_nanosecond_timestamp(self):
+        pose = tum_pose_ns(1403715271716819613, (1, 2, 3), (0, 0, 0, 1))
+        self.assertTrue(pose.startswith("1403715271.716819613 "))
+
     def test_euroc_quaternion_and_timestamp(self):
         source = io.StringIO("#timestamp [ns]\n1403715271716819613,1,2,3,1,0,0,0,4\n")
         output = io.StringIO()
         self.assertEqual(euroc_to_tum(source, output), 1)
         self.assertEqual(output.getvalue().split()[0], "1403715271.716819613")
+        self.assertEqual(output.getvalue().split()[-1], "1.000000000")
+
+    def test_normalize_euroc_quaternion(self):
+        output = io.StringIO()
+        euroc_to_tum(io.StringIO("1,0,0,0,2,0,0,0\n"), output)
         self.assertEqual(output.getvalue().split()[-1], "1.000000000")
 
     def test_reject_nonmonotonic(self):

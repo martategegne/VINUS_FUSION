@@ -13,6 +13,13 @@ def tum_pose(timestamp, position, quaternion):
     return f"{timestamp:.9f} " + " ".join(f"{v:.9f}" for v in values[1:])
 
 
+def tum_pose_ns(timestamp_ns, position, quaternion):
+    """Format a ROS timestamp without converting nanoseconds to float."""
+    seconds, nanos = divmod(timestamp_ns, 1_000_000_000)
+    pose = tum_pose(0, position, quaternion)
+    return f"{seconds}.{nanos:09d} " + pose.split(" ", 1)[1]
+
+
 def euroc_to_tum(source, destination):
     """Convert EuRoC state_groundtruth_estimate0 CSV to TUM text."""
     previous = -1
@@ -31,8 +38,10 @@ def euroc_to_tum(source, destination):
         values = (*position, qx, qy, qz, qw)
         if not all(math.isfinite(v) for v in values):
             raise ValueError("Non-finite pose")
-        if qx*qx + qy*qy + qz*qz + qw*qw < 1e-12:
+        norm = math.sqrt(qx*qx + qy*qy + qz*qz + qw*qw)
+        if norm < 1e-6:
             raise ValueError("Zero quaternion")
+        values = (*position, qx/norm, qy/norm, qz/norm, qw/norm)
         destination.write(f"{seconds}.{nanos:09d} " + " ".join(f"{v:.9f}" for v in values) + "\n")
         previous = ns
         count += 1
